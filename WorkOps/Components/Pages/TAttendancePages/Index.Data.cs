@@ -170,7 +170,7 @@ public partial class Index
                     status, isAdmin, isOwnData);
                 return (s.Year * 100 + s.Month, canEdit);
             })
-            .ToDictionary(x => x.Item1, x => x.Item2)
+            .ToDictionary(x => x.Item1, x => x.canEdit)
             ;
 
         return (statuses, false);
@@ -362,7 +362,19 @@ public partial class Index
             .Where(u => u.Id == UserId).FirstOrDefault()?
             .IsPrevReminderEnabled ?? false;
 
-        if (!isPrevReminderEnabled)
+        // 週間報告書の未提出を通知する
+        var isReportReminderEnabled = DbContext.Users
+            .Where(u => u.Id == UserId).FirstOrDefault()?
+            .IsReportReminderEnabled ?? false;
+
+        // 勤務表の未提出を通知する
+        var isAttendanceReminderEnabled = DbContext.Users
+            .Where(u => u.Id == UserId).FirstOrDefault()?
+            .IsAttendanceReminderEnabled ?? false;
+
+        if (!isPrevReminderEnabled
+            && !isReportReminderEnabled
+            && !isAttendanceReminderEnabled)
         {
             // 通知しない場合
             return "";
@@ -370,29 +382,49 @@ public partial class Index
 
         var messages = new List<string>();
 
-        var isExistPreviousBusinessDayActual = await PrevInputCheckService
-            .ExistsPreviousBusinessDayActualAsync(UserId);
+        // 前日・先週の未入力
+        if (isPrevReminderEnabled)
+        {
+            var isExistPreviousBusinessDayActual = await PrevInputCheckService
+                .ExistsPreviousBusinessDayActualAsync(UserId);
 
-        if (!isExistPreviousBusinessDayActual)
-        {
-            messages.Add("前日の実績がありません。");
-        }
-        else
-        {
-            var isPreviousBusinessDayActualMatching = await PrevInputCheckService
-                .IsPreviousBusinessDayActualMatchingAsync(UserId);
-            if (!isPreviousBusinessDayActualMatching)
+            if (!isExistPreviousBusinessDayActual)
             {
-                messages.Add("前日の勤務時間と実績入力の時間が一致しません。");
+                messages.Add("前日の実績がありません。");
+            }
+            else
+            {
+                var isPreviousBusinessDayActualMatching = await PrevInputCheckService
+                    .IsPreviousBusinessDayActualMatchingAsync(UserId);
+                if (!isPreviousBusinessDayActualMatching)
+                {
+                    messages.Add("前日の勤務時間と実績入力の時間が一致しません。");
+                }
             }
         }
 
-        var isExistLastWeekReport = await PrevInputCheckService
-            .ExistsLastWeekReportAsync(UserId);
-
-        if (!isExistLastWeekReport)
+        // 週間報告書の未提出
+        if (isReportReminderEnabled)
         {
-            messages.Add("先週の報告がありません。");
+            var isExistLastWeekReport = await PrevInputCheckService
+                .ExistsLastWeekReportAsync(UserId);
+
+            if (!isExistLastWeekReport)
+            {
+                messages.Add("先週の週間報告書が提出されていません。");
+            }
+        }
+
+        // 勤務表の未提出
+        if (isAttendanceReminderEnabled)
+        {
+            var isExistMonthlyAttendance = await PrevInputCheckService
+                .ExistMonthlyAttendance(UserId);
+
+            if (!isExistMonthlyAttendance)
+            {
+                messages.Add("先月の勤務表が提出されていません。");
+            }
         }
 
         return string.Join(Environment.NewLine, messages);

@@ -35,6 +35,16 @@ namespace WorkOps.Data
         public bool IsPrevReminderEnabled { get; set; } = false;
 
         /// <summary>
+        /// 週間報告書の未提出を通知する
+        /// </summary>
+        public bool IsReportReminderEnabled { get; set; } = false;
+
+        /// <summary>
+        /// 勤務表の未提出を通知する
+        /// </summary>
+        public bool IsAttendanceReminderEnabled { get; set; } = false;
+
+        /// <summary>
         /// 出退勤提出時にメール受信する
         /// </summary>
         public bool IsSendAttendanceEmail { get; set; } = false;

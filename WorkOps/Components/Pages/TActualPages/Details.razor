@@ -193,6 +193,8 @@
                 return;
             }
 
+            Logger.LogDebug("Sending Email to...");
+
             // 進捗報告メールを送信
             await MailService.SendAsync(
                 sendToAddresses,

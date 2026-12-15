@@ -33,6 +33,8 @@
         <a href="@($"applicationusers/delete?id={applicationuser.Id}")">削除</a>
     </TemplateColumn>
     <DisplayPropertyColumn Property="applicationuser => applicationuser.IsPrevReminderEnabled" Class="quickgrid-th-narrow" />
+    <DisplayPropertyColumn Property="applicationuser => applicationuser.IsReportReminderEnabled" Class="quickgrid-th-narrow" />
+    <DisplayPropertyColumn Property="applicationuser => applicationuser.IsAttendanceReminderEnabled" Class="quickgrid-th-narrow" />
     <DisplayPropertyColumn Property="applicationuser => applicationuser.IsSendAttendanceEmail" Class="quickgrid-th-narrow" />
     <DisplayPropertyColumn Property="applicationuser => applicationuser.IsSendReportEmail" Class="quickgrid-th-narrow" />
     <DisplayPropertyColumn Property="applicationuser => applicationuser.IsSendProgressEmail" Class="quickgrid-th-narrow" />

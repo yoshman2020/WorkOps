@@ -17,11 +17,21 @@
         <EditForm Model="Input" FormName="notification-settings" OnValidSubmit="OnValidSubmitAsync" method="post">
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert" />
+            <InputHidden @bind-Value="Input!.Dummy" id="Input.Dummy" />
             <div>
-                <InputHidden @bind-Value="Input!.Dummy" id="Input.Dummy" />
                 <InputCheckbox @bind-Value="Input!.IsPrevReminderEnabled" id="Input.IsPrevReminderEnabled" class="form-check-input" />
                 <label for="Input.IsPrevReminderEnabled" class="form-label">前日・先週の未入力を通知する</label>
                 <ValidationMessage For="() => Input.IsPrevReminderEnabled" class="text-danger" />
+            </div>
+            <div>
+                <InputCheckbox @bind-Value="Input!.IsReportReminderEnabled" id="Input.IsReportReminderEnabled" class="form-check-input" />
+                <label for="Input.IsReportReminderEnabled" class="form-label">週間報告書の未提出を通知する</label>
+                <ValidationMessage For="() => Input.IsReportReminderEnabled" class="text-danger" />
+            </div>
+            <div>
+                <InputCheckbox @bind-Value="Input!.IsAttendanceReminderEnabled" id="Input.IsAttendanceReminderEnabled" class="form-check-input" />
+                <label for="Input.IsAttendanceReminderEnabled" class="form-label">勤務表の未提出を通知する</label>
+                <ValidationMessage For="() => Input.IsAttendanceReminderEnabled" class="text-danger" />
             </div>
             <button type="submit" class="btn btn-lg btn-primary">保存</button>
         </EditForm>
@@ -46,15 +56,21 @@
             Input = new()
             {
                 IsPrevReminderEnabled = user.IsPrevReminderEnabled,
+                IsReportReminderEnabled = user.IsReportReminderEnabled,
+                IsAttendanceReminderEnabled = user.IsAttendanceReminderEnabled
             };
         }
     }
 
     private async Task OnValidSubmitAsync()
     {
-        if (user.IsPrevReminderEnabled != Input?.IsPrevReminderEnabled)
+        if (user.IsPrevReminderEnabled != Input?.IsPrevReminderEnabled
+            || user.IsAttendanceReminderEnabled != Input?.IsAttendanceReminderEnabled
+            || user.IsReportReminderEnabled != Input?.IsReportReminderEnabled)
         {
             user.IsPrevReminderEnabled = Input!.IsPrevReminderEnabled;
+            user.IsAttendanceReminderEnabled = Input!.IsAttendanceReminderEnabled;
+            user.IsReportReminderEnabled = Input!.IsReportReminderEnabled;
             var result = await UserManager.UpdateAsync(user);
 
             if (!result.Succeeded)
@@ -73,6 +89,12 @@
     {
         [Display(Name = "前日・先週の未入力を通知する")]
         public bool IsPrevReminderEnabled { get; set; } = false;
+
+        [Display(Name = "週間報告書の未提出を通知する")]
+        public bool IsReportReminderEnabled { get; set; } = false;
+
+        [Display(Name = "勤務表の未提出を通知する")]
+        public bool IsAttendanceReminderEnabled { get; set; } = false;
 
         public string Dummy { get; set; } = "";
     }

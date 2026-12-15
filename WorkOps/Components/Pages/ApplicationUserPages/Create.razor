@@ -81,6 +81,16 @@
                 <ValidationMessage For="() => Input.IsPrevReminderEnabled" class="text-danger" />
             </div>
             <div class="mb-3">
+                <InputCheckbox id="isreportreminderenabled" @bind-Value="Input.IsReportReminderEnabled" class="form-check-input" />
+                <label for="isreportreminderenabled" class="form-label">週間報告書の未提出を通知する</label>
+                <ValidationMessage For="() => Input.IsReportReminderEnabled" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <InputCheckbox id="isattendancereminderenabled" @bind-Value="Input.IsAttendanceReminderEnabled" class="form-check-input" />
+                <label for="isattendancereminderenabled" class="form-label">勤務表の未提出を通知する</label>
+                <ValidationMessage For="() => Input.IsAttendanceReminderEnabled" class="text-danger" />
+            </div>
+            <div class="mb-3">
                 <InputCheckbox id="issendattendanceemail" @bind-Value="Input.IsSendAttendanceEmail" class="form-check-input" />
                 <label for="issendattendanceemail" class="form-label">出退勤提出時にメール受信する</label>
                 <ValidationMessage For="() => Input.IsSendAttendanceEmail" class="text-danger" />
@@ -163,6 +173,8 @@
             user.FullName = Input.FullName;
             user.WorkTimeId = Input.WorkTimeId;
             user.IsPrevReminderEnabled = Input.IsPrevReminderEnabled;
+            user.IsReportReminderEnabled = Input.IsReportReminderEnabled;
+            user.IsAttendanceReminderEnabled = Input.IsAttendanceReminderEnabled;
             user.IsSendAttendanceEmail = Input.IsSendAttendanceEmail;
             user.IsSendReportEmail = Input.IsSendReportEmail;
             user.IsSendProgressEmail = Input.IsSendProgressEmail;

@@ -168,10 +168,16 @@ namespace WorkOps.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsAttendanceReminderEnabled")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsPrevReminderEnabled")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsReportReminderEnabled")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsSendAttendanceEmail")

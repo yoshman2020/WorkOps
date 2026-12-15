@@ -159,8 +159,11 @@ public partial class Index
         if (excelMs == null)
         {
             // Excel生成に失敗した場合はメール送信しない
+            Logger.LogError("Failed to create excel.");
             return;
         }
+
+        Logger.LogDebug("Sending Email to...");
 
         // メール送信
         await MailService.SendWithAttachmentAsync(sendToAddresses,

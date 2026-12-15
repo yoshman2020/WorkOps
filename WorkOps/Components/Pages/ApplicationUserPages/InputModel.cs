@@ -57,6 +57,28 @@ public class InputModel
     public string IsPrevReminderEnabledStr => IsPrevReminderEnabled ? "有効" : "無効";
 
     /// <summary>
+    /// 週間報告書の未提出を通知する
+    /// </summary>
+    [Display(Name = "週間報告書の未提出を通知する")]
+    public bool IsReportReminderEnabled { get; set; } = false;
+
+    /// <summary>
+    /// 週間報告書の未提出を通知する文字列
+    /// </summary>
+    public string IsReportReminderEnabledStr => IsReportReminderEnabled ? "有効" : "無効";
+
+    /// <summary>
+    /// 勤務表の未提出を通知する
+    /// </summary>
+    [Display(Name = "勤務表の未提出を通知する")]
+    public bool IsAttendanceReminderEnabled { get; set; } = false;
+
+    /// <summary>
+    /// 勤務表の未提出を通知する文字列
+    /// </summary>
+    public string IsAttendanceReminderEnabledStr => IsAttendanceReminderEnabled ? "有効" : "無効";
+
+    /// <summary>
     /// 出退勤提出時にメール受信する
     /// </summary>
     [Display(Name = "出退勤提出時にメール受信する")]
